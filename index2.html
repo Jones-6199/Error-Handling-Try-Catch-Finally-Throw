@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: beige;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="display: flex; justify-content: center; align-items: center">
+      <div style="margin-right: 10px">
+        <h2>First number</h2>
+        <input id="first-input" />
+      </div>
+
+      <div>
+        <h2>Second number</h2>
+        <input id="second-input" />
+      </div>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 10px">
+      <button style="width: 100%; height: 50px" id="calc-btn">Divide</button>
+    </div>
+
+    <div style="width: 100%; text-align: center">
+      <h2>Result: <span id="res"></span></h2>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 10px">
+      <a href="index.html" style="width: 100%; height: 50px" 
+        >go to home page?</a
+      >
+    </div>
+    <script></script>
+
+    
+    <script>
+      document
+        .getElementById("calc-btn")
+        .addEventListener("click", function () {
+          let firstI = document.getElementById("first-input").value;
+          let secondI = document.getElementById("second-input").value;
+
+
+          try {
+            let result = divide(Number(firstI), Number(secondI));
+            document.getElementById("res").innerHTML = result;
+          } catch (err) {
+           document.getElementById("res").innerHTML = "you can't devid by zeroo"
+          } finally{
+            console.log("im always here")
+          }
+        });
+    </script>
+    <script src="logic.js"></script>
+  </body>
+</html>
